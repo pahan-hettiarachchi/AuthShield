@@ -10,7 +10,7 @@
 
 A local encrypted 2FA dashboard and TOTP (time-based one-time password) code generator written in Python. Built as a learning project: the TOTP/HOTP algorithms are implemented from the RFCs using only the Python standard library rather than a third-party 2FA package.
 
-![AuthShield](dashboard.png)
+
 
 ## Features
 
