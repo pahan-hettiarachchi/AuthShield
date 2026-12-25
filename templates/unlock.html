@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<form class="card auth-card" method="post" action="{{ url_for('unlock') }}">
+  <h2>{{ "Create your vault" if new else "Unlock vault" }}</h2>
+  <p class="subtitle">
+    {{ "Set a master password to encrypt your local vault." if new else "Enter your master password to view live codes." }}
+  </p>
+  <input type="hidden" name="csrf" value="{{ session.csrf }}">
+  <label>Master password
+    <input type="password" name="password" placeholder="Enter master password" required autofocus>
+  </label>
+  {% if new %}
+  <label>Confirm password
+    <input type="password" name="confirm" placeholder="Repeat master password" required>
+  </label>
+  <p class="hint">At least 10 characters. It cannot be recovered if you forget it.</p>
+  {% endif %}
+  <button>{{ "Create vault" if new else "Unlock" }}</button>
+</form>
+{% endblock %}

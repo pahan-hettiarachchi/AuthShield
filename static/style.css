@@ -1,0 +1,530 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --bg: #f0f5fc;
+  --bg-glow-1: rgba(37, 99, 235, 0.11);
+  --bg-glow-2: rgba(14, 165, 233, 0.09);
+  --surface: #ffffff;
+  --surface-2: #f6f9ff;
+  --border: #d5e2f3;
+  --border-hover: #8eb4ea;
+
+  --text: #0f172a;
+  --text-muted: #475d7c;
+  --code: #1e3a8a;
+
+  --blue: #2563eb;
+  --blue-hover: #1d4ed8;
+  --blue-soft: rgba(37, 99, 235, 0.1);
+  --cyan: #0ea5e9;
+  --focus-ring: rgba(37, 99, 235, 0.24);
+  --track: #dbe8f8;
+
+  --sec-bg: #e4eefb;
+  --sec-text: #1e3a5f;
+  --sec-hover: #d2e2f8;
+
+  --ok: #059669;
+  --ok-soft: rgba(5, 150, 105, 0.12);
+  --warn: #d97706;
+  --warn-soft: rgba(217, 119, 6, 0.13);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.1);
+  --danger-border: rgba(220, 38, 38, 0.28);
+
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04),
+    0 10px 26px -14px rgba(30, 64, 175, 0.16);
+  --shadow-hover: 0 4px 12px rgba(37, 99, 235, 0.08),
+    0 14px 30px -14px rgba(30, 64, 175, 0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #070d1a;
+    --bg-glow-1: rgba(59, 130, 246, 0.18);
+    --bg-glow-2: rgba(14, 165, 233, 0.12);
+    --surface: #0f1a2e;
+    --surface-2: #0a1324;
+    --border: #1d3254;
+    --border-hover: #3b6db8;
+
+    --text: #eff6ff;
+    --text-muted: #93a9ca;
+    --code: #93c5fd;
+
+    --blue: #2563eb;
+    --blue-hover: #3b82f6;
+    --blue-soft: rgba(59, 130, 246, 0.16);
+    --cyan: #38bdf8;
+    --focus-ring: rgba(59, 130, 246, 0.34);
+    --track: #172742;
+
+    --sec-bg: #182946;
+    --sec-text: #dbeafe;
+    --sec-hover: #21375c;
+
+    --ok: #34d399;
+    --ok-soft: rgba(52, 211, 153, 0.14);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.14);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.14);
+    --danger-border: rgba(248, 113, 113, 0.32);
+
+    --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset,
+      0 12px 30px -14px rgba(0, 0, 0, 0.7);
+    --shadow-hover: 0 1px 0 rgba(147, 197, 253, 0.08) inset,
+      0 16px 36px -14px rgba(0, 0, 0, 0.8),
+      0 0 0 1px rgba(59, 130, 246, 0.16);
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(640px circle at 10% -6%, var(--bg-glow-1), transparent 60%),
+    radial-gradient(520px circle at 92% 4%, var(--bg-glow-2), transparent 58%);
+  background-attachment: fixed;
+}
+
+main {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3.5rem;
+}
+
+/* Header */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2563eb, #0284c7);
+  box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.65);
+}
+
+.logo svg {
+  width: 22px;
+  height: 22px;
+}
+
+h1 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.subtitle {
+  margin: 0.15rem 0 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--code);
+  background: var(--blue-soft);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+/* Error alert */
+.error {
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--danger);
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-border);
+}
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.toolbar input[type="search"] {
+  flex: 1;
+}
+
+.lock-form {
+  flex-shrink: 0;
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.auth-card {
+  max-width: 440px;
+  margin: 2.25rem auto 0;
+  padding: 1.75rem;
+}
+
+.auth-card h2 {
+  font-size: 1.2rem;
+  margin-bottom: 0.3rem;
+}
+
+.auth-card .subtitle {
+  margin-bottom: 1.25rem;
+}
+
+.auth-card button {
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.68rem 1rem;
+}
+
+/* Account grid */
+#accounts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+}
+
+#accounts .card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+#accounts .card:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+#accounts .card[data-low="true"] {
+  border-color: rgba(217, 119, 6, 0.45);
+}
+
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.period-badge {
+  flex-shrink: 0;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--code);
+  background: var(--blue-soft);
+}
+
+.code {
+  margin: 0.1rem 0 0;
+  font: 700 2rem/1.15 ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.16em;
+  color: var(--code);
+}
+
+/* Countdown progress bar */
+progress {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--track);
+}
+
+progress::-webkit-progress-bar {
+  background: var(--track);
+  border-radius: 999px;
+}
+
+progress::-webkit-progress-value {
+  background: linear-gradient(90deg, var(--blue), var(--cyan));
+  border-radius: 999px;
+  transition: width 0.25s linear;
+}
+
+progress::-moz-progress-bar {
+  background: linear-gradient(90deg, var(--blue), var(--cyan));
+  border-radius: 999px;
+}
+
+.card[data-low="true"] progress::-webkit-progress-value {
+  background: var(--warn);
+}
+
+.card[data-low="true"] progress::-moz-progress-bar {
+  background: var(--warn);
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: -0.35rem;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.card[data-low="true"] .timer {
+  color: var(--warn);
+  font-weight: 600;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 2.25rem 1.25rem;
+  text-align: center;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border: 1px dashed var(--border);
+  border-radius: 16px;
+}
+
+/* Add account form */
+.add-card h2 {
+  font-size: 1.05rem;
+  margin-bottom: 1rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.45fr;
+  gap: 0.9rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+input {
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.62rem 0.85rem;
+  font: 400 0.95rem system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.toolbar input[type="search"] {
+  margin-top: 0;
+}
+
+input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.72;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+code {
+  display: inline-block;
+  margin-left: 0.25rem;
+  padding: 0.18rem 0.5rem;
+  border-radius: 7px;
+  font: 500 0.82rem ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color: var(--code);
+  background: var(--blue-soft);
+  border: 1px solid rgba(59, 130, 246, 0.22);
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+
+/* Buttons */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.15rem;
+}
+
+.row > button {
+  flex: 1;
+}
+
+button {
+  padding: 0.56rem 1.05rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font: 600 0.88rem system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #ffffff;
+  background: var(--blue);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease,
+    box-shadow 0.15s ease, transform 0.1s ease;
+}
+
+button:hover {
+  background: var(--blue-hover);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+button.secondary {
+  color: var(--sec-text);
+  background: var(--sec-bg);
+  border-color: var(--border);
+}
+
+button.secondary:hover {
+  background: var(--sec-hover);
+  border-color: var(--border-hover);
+}
+
+button.danger-ghost {
+  color: var(--text-muted);
+  background: transparent;
+  border-color: var(--border);
+}
+
+button.danger-ghost:hover {
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+}
+
+button.is-copied {
+  color: var(--ok);
+  background: var(--ok-soft);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  main {
+    padding: 1.25rem 1rem 2.5rem;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .lock-form button {
+    width: 100%;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .code {
+    font-size: 1.75rem;
+  }
+
+  .form-footer button {
+    width: 100%;
+  }
+}

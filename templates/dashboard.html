@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<input type="hidden" id="csrf" value="{{ session.csrf }}">
+
+<div class="toolbar">
+  <input type="search" id="search" placeholder="Search accounts..." aria-label="Search accounts">
+  <form class="lock-form" method="post" action="{{ url_for('lock') }}">
+    <input type="hidden" name="csrf" value="{{ session.csrf }}">
+    <button class="secondary">Lock vault</button>
+  </form>
+</div>
+
+<section id="accounts" aria-live="polite"></section>
+
+<form class="card add-card" method="post" action="{{ url_for('add') }}" autocomplete="off">
+  <h2>Add account</h2>
+  <input type="hidden" name="csrf" value="{{ session.csrf }}">
+  <div class="form-grid">
+    <label>Name
+      <input name="name" placeholder="GitHub (test)">
+    </label>
+    <label>Secret key or otpauth:// link
+      <input name="secret" placeholder="Base32 key or otpauth://totp/..." required>
+    </label>
+  </div>
+  <div class="form-footer">
+    <p class="hint">Practice secret you can copy: <code>{{ suggestion }}</code></p>
+    <button>Add account</button>
+  </div>
+</form>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}
