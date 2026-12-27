@@ -10,6 +10,13 @@
 
 A local encrypted 2FA dashboard and TOTP (time-based one-time password) code generator written in Python. Built as a learning project: the TOTP/HOTP algorithms are implemented from the RFCs using only the Python standard library rather than a third-party 2FA package.
 
+## Screenshots
+
+| | |
+| --- | --- |
+| ![Screenshot 1](screenshots/Screenshot%202026-12-26%20003523.png) | ![Screenshot 2](screenshots/Screenshot%202026-12-26%20003651.png) |
+| ![Screenshot 3](screenshots/Screenshot%202026-12-26%20003729.png) | ![Screenshot 4](screenshots/Screenshot%202026-12-26%20003747.png) |
+| ![Screenshot 5](screenshots/Screenshot%202026-12-26%20004559.png) | ![Screenshot 6](screenshots/Screenshot%202026-12-26%20004847.png) |
 
 ## Features
 
@@ -131,3 +138,4 @@ QR image import, encrypted vault export/backup, automatic clipboard clearing, ma
 ## License
 
 This project is licensed under the [MIT License](LICENSE). Copyright © 2026 Pahan Kalhara Hettiarachchi.
+````[cite: 14]
